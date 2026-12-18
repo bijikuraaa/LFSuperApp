@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17324d"><title>Surat Kuasa Khusus</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div><h1>Surat Kuasa Khusus</h1><p>Generator dokumen lokal · MVP</p></div><span id="db-status">Database: memuat…</span></header>
+<nav class="tabs" aria-label="Navigasi"><button class="tab active" data-tab="compose">Buat Surat</button><button class="tab" data-tab="advocates">Data Advokat</button><button class="tab" data-tab="clients">Data Klien</button><button class="tab" data-tab="archive">Arsip</button></nav>
+<main>
+<section id="compose" class="panel active">
+  <div class="section-head"><div><h2>Data surat kuasa</h2><p>Isi identitas, uraian perkara, objek, dan kewenangan. Bagian kewenangan menjadi satu kesatuan dalam uraian kuasa.</p></div></div>
+  <form id="document-form">
+    <div class="grid two">
+      <label>Judul / nomor dokumen<input id="doc-title" placeholder="SKK-001/2026"></label>
+      <label>Tanggal surat<input id="doc-date" type="date" required></label>
+    </div>
+    <div class="grid two">
+      <label>Pemberi kuasa<select id="client-select" required><option value="">Pilih klien…</option></select></label>
+      <label>Jenis perkara<input id="case-type" placeholder="Pidana / Perdata / TUN / Hubungan Industrial" required></label>
+    </div>
+    <label>Uraian perkara<textarea id="case-description" rows="3" placeholder="Jelaskan perkara dan kedudukan hukum pemberi kuasa…" required></textarea></label>
+    <label>Uraian objek atau permasalahan<textarea id="case-object" rows="3" placeholder="Jelaskan objek sengketa, permasalahan, pihak terkait, atau pokok perkara…" required></textarea></label>
+    <div class="grid two">
+      <label>Nomor perkara (jika ada)<input id="case-number" placeholder="Contoh: 123/Pid.B/2026/PN…"></label>
+      <label>Instansi / pengadilan (jika ada)<input id="court" placeholder="Contoh: Pengadilan Negeri…"></label>
+    </div>
+    <div class="field-block"><div class="field-title"><h3>Penerima kuasa</h3><span class="muted">Pilih satu atau lebih advokat, lalu atur urutannya.</span></div>
+      <div class="grid two"><label>Tambah advokat<select id="advocate-select"><option value="">Pilih advokat…</option></select></label><button type="button" class="secondary align-end" id="add-advocate">Tambah penerima kuasa</button></div>
+      <ol id="selected-advocates" class="selected-list"><li class="empty">Belum ada advokat dipilih.</li></ol>
+    </div>
+    <div class="field-block"><div class="field-title"><h3>Hak dan wewenang</h3><span class="muted">Pilih klausul yang relevan. Tambahkan kewenangan khusus bila diperlukan.</span></div>
+      <div class="authority-grid" id="authority-options">
+        <label><input type="checkbox" value="Menghadap dan menghadiri pemeriksaan, persidangan, mediasi, atau pertemuan di hadapan instansi maupun pejabat yang berwenang."> Menghadap dan menghadiri pemeriksaan, persidangan, mediasi, atau pertemuan.</label>
+        <label><input type="checkbox" value="Membuat, menandatangani, mengajukan, dan menerima surat, permohonan, gugatan, jawaban, replik, duplik, kesimpulan, serta dokumen lain yang diperlukan."> Membuat, menandatangani, mengajukan, dan menerima dokumen hukum.</label>
+        <label><input type="checkbox" value="Mengajukan, menyerahkan, menanggapi, dan memeriksa alat bukti serta menghadirkan saksi atau ahli sesuai ketentuan hukum."> Mengajukan dan menanggapi alat bukti, saksi, atau ahli.</label>
+        <label><input type="checkbox" value="Mengajukan atau menanggapi upaya hukum sesuai kewenangan yang diberikan dan ketentuan peraturan perundang-undangan."> Mengajukan atau menanggapi upaya hukum.</label>
+        <label><input type="checkbox" value="Melakukan komunikasi dan korespondensi dengan pihak terkait, instansi, pejabat, maupun aparat penegak hukum sehubungan dengan perkara."> Melakukan komunikasi dan korespondensi terkait perkara.</label>
+        <label><input type="checkbox" value="Melakukan tindakan hukum lain yang diperlukan dan diperbolehkan oleh hukum sepanjang berkaitan langsung dengan penanganan perkara ini."> Melakukan tindakan hukum lain yang berkaitan langsung dengan perkara.</label>
+      </div>
+      <label>Kewenangan tambahan / pembatasan khusus<textarea id="custom-authority" rows="3" placeholder="Tuliskan kewenangan khusus atau pembatasan. Contoh: tidak berwenang menerima pembayaran atau membuat perdamaian tanpa persetujuan tertulis pemberi kuasa."></textarea></label>
+      <p class="notice">Catatan: klausul yang menyangkut perdamaian, pencabutan perkara, penerimaan uang, pengakuan, atau pelepasan hak sebaiknya dinyatakan secara tegas dan ditinjau sesuai jenis perkara. Jangan menganggap kewenangan umum otomatis mencakup tindakan khusus tersebut.</p>
+    </div>
+    <div class="grid two">
+      <label>Tempat penandatanganan<input id="sign-place" placeholder="Surabaya" required></label>
+      <label>Nama penandatangan pemberi kuasa<input id="signer-name" placeholder="Isi jika berbeda dari nama klien"></label>
+    </div>
+    <div class="actions"><button type="button" class="secondary" id="preview-btn">Perbarui preview</button><button type="submit">Simpan ke arsip</button></div>
+  </form>
+  <div class="preview-wrap"><div class="preview-head"><h2>Preview surat</h2><div class="actions"><button type="button" class="secondary" id="print-btn">Cetak / Simpan PDF</button></div></div><article id="preview" class="document-preview"><p class="muted">Preview surat akan muncul di sini.</p></article></div>
+</section>
+<section id="advocates" class="panel"><div class="section-head"><div><h2>Database advokat</h2><p>Data tersimpan di perangkat/browser ini.</p></div></div><form id="advocate-form" class="entry-form"><label>Nama lengkap<input id="a-name" required></label><label>Gelar / kualifikasi<input id="a-title" placeholder="S.H., M.H."></label><label>Organisasi / kantor hukum<input id="a-office"></label><label>Alamat<input id="a-address"></label><button type="submit">Simpan advokat</button></form><div id="advocate-list" class="record-list"></div></section>
+<section id="clients" class="panel"><div class="section-head"><div><h2>Database klien</h2><p>Klien perorangan maupun badan hukum.</p></div></div><form id="client-form" class="entry-form"><label>Jenis klien<select id="c-type"><option value="perorangan">Perorangan</option><option value="badan hukum">Badan hukum</option></select></label><label>Nama / nama badan hukum<input id="c-name" required></label><label>Identitas / nomor badan hukum<input id="c-id"></label><label>Pekerjaan / jabatan<input id="c-job"></label><label>Alamat<textarea id="c-address" rows="2"></textarea></label><button type="submit">Simpan klien</button></form><div id="client-list" class="record-list"></div></section>
+<section id="archive" class="panel"><div class="section-head"><div><h2>Arsip dokumen</h2><p>Dokumen yang disimpan pada browser/perangkat ini.</p></div></div><div id="archive-list" class="record-list"></div><p class="notice">Data MVP ini tersimpan lokal pada origin browser yang sama. Menghapus data situs/browser dapat menghapus database. Gunakan backup sebelum memindahkan perangkat.</p></section>
+</main><footer>Versi MVP · Data tidak dikirim ke server.</footer>
+<script src="app.js"></script>
+</body></html>
